@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>التقنية - Altiqania</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --surface-light: #1f1f1f;
+            --surface-hover: #2a2a2a;
+            --text: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* Background Effects */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .ambient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .ambient-bg::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* App Container */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Header */
+        .app-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(10,10,10,0.8);
+            backdrop-filter: blur(20px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+        }
+
+        .brand-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .icon-btn:hover::before, .icon-btn.active::before {
+            opacity: 1;
+        }
+
+        .icon-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-btn.admin {
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(99,102,241,0); }
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 0 20px 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface-light);
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 0 20px 20px;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-chip {
+            flex-shrink: 0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-chip:hover, .category-chip.active {
+            background: var(--primary);
+            color: var(--text);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Section Title */
+        .section-title {
+            padding: 0 20px 16px;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title span {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        /* Apps Grid */
+        .apps-grid {
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .app-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .app-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99,102,241,0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .app-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--surface-light), var(--surface));
+        }
+
+        .app-info {
+            padding: 12px;
+        }
+
+        .app-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .app-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .app-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--warning);
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 12px 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--surface-light);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-hover);
+        }
+
+        .delete-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+
+        .app-card:hover .delete-badge {
+            display: flex;
+        }
+
+        /* Featured App */
+        .featured {
+            padding: 0 20px 20px;
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 70%);
+        }
+
+        .featured-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-info h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .featured-info p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .featured-btn {
+            padding: 10px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .featured-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(99,102,241,0.1);
+        }
+
+        .nav-item span {
+            font-size: 24px;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+        }
+
+        .close-modal {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface-light);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(90vh - 80px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99,102,241,0.4);
+        }
+
+        /* Settings List */
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .settings-item:hover {
+            background: var(--surface-light);
+        }
+
+        .settings-item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .settings-item-info span {
+            font-size: 20px;
+        }
+
+        .settings-item-info div h4 {
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .settings-item-info div p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .chevron {
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+
+        /* Admin Section */
+        .admin-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--surface);
+            color: var(--text);
+            padding: 16px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast.error {
+            border-color: var(--danger);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1/-1;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Login Prompt */
+        .login-prompt {
+            position: fixed;
+            bottom: 90px;
+            left: 20px;
+            right: 20px;
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+            z-index: 100;
+        }
+
+        .login-prompt input {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .login-prompt button {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">◆</div>
+                <div class="brand-text">
+                    <h1 id="appTitle">التقنية</h1>
+                    <span>متجر التطبيقات</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn admin" id="adminBtn" onclick="openModal('addModal')" title="إضافة تطبيق">
+                    <span>+</span>
+                </button>
+                <button class="icon-btn" onclick="openModal('settingsModal')" title="الإعدادات">
+                    <span>⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن تطبيق..." oninput="filterApps()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories" id="categories">
+            <button class="category-chip active" onclick="setCategory('all')">الكل</button>
+            <button class="category-chip" onclick="setCategory('apps')">تطبيقات</button>
+            <button class="category-chip" onclick="setCategory('games')">ألعاب</button>
+            <button class="category-chip" onclick="setCategory('tools')">أدوات</button>
+        </div>
+
+        <!-- Featured -->
+        <div class="featured" id="featuredSection">
+            <div class="featured-card">
+                <img src="https://files.kimi.ai/file/image/IMG_20260204_154457.jpg" class="featured-image" alt="Featured">
+                <div class="featured-info">
+                    <h3>PS4 Slim Cover</h3>
+                    <p>حافظة حماية ممتازة لجهاز بلايستيشن 4 سليم</p>
+                    <button class="featured-btn" onclick="showToast('جاري التحميل...', 'success')">تحميل الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Title -->
+        <div class="section-title">
+            <span>التطبيقات</span>
+            <span id="appCount">0 تطبيق</span>
+        </div>
+
+        <!-- Apps Grid -->
+        <div class="apps-grid" id="appsGrid">
+            <div class="empty-state">
+                <div class="empty-icon">📦</div>
+                <h3>لا توجد تطبيقات</h3>
+                <p>سجل دخولك كمدير لإضافة تطبيقات جديدة</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" onclick="setNav(this)">
+            <span>🏠</span>
+            الرئيسية
+        </a>
+        <a href="#" class="nav-item" onclick="setNav(this); openModal('categoriesModal')">
+            <span>📂</span>
+            الفئات
+        </a>
+        <a href="#" class="nav-item" onclick="setNav(this); openModal('favoritesModal')">
+            <span>⭐</span>
+            المفضلة
+        </a>
+        <a href="#" class="nav-item" onclick="setNav(this); openModal('profileModal')">
+            <span>👤</span>
+            حسابي
+        </a>
+    </nav>
+
+    <!-- Add App Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة تطبيق جديد</h2>
+                <button class="close-modal" onclick="closeModal('addModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>اسم التطبيق</label>
+                    <input type="text" id="appName" placeholder="مثال: واتساب بلس">
+                </div>
+                <div class="form-group">
+                    <label>الفئة</label>
+                    <select id="appCategory">
+                        <option value="apps">تطبيقات</option>
+                        <option value="games">ألعاب</option>
+                        <option value="tools">أدوات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة</label>
+                    <input type="text" id="appImage" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>رابط التحميل</label>
+                    <input type="text" id="appLink" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="appDesc" placeholder="وصف مختصر..."></textarea>
+                </div>
+                <button class="submit-btn" onclick="addApp()">نشر التطبيق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>الإعدادات</h2>
+                <button class="close-modal" onclick="closeModal('settingsModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-list">
+                    <div class="settings-item" onclick="toggleLanguage()">
+                        <div class="settings-item-info">
+                            <span>🌐</span>
+                            <div>
+                                <h4>اللغة</h4>
+                                <p>العربية / English</p>
+                            </div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                    <div class="settings-item" onclick="toggleTheme()">
+                        <div class="settings-item-info">
+                            <span>🎨</span>
+                            <div>
+                                <h4>المظهر</h4>
+                                <p>الوضع الداكن</p>
+                            </div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </div>
+                    <div class="settings-item">
+                        <div class="settings-item-info">
+                            <span>🔔</span>
+                            <div>
+                                <h4>الإشعارات</h4>
+                                <p>تفعيل الإشعارات</p>
+                            </div>
+                        </div>
+                        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                </div>
+
+                <!-- Admin Section -->
+                <div class="admin-section" id="adminSection">
+                    <div class="admin-badge">⚡ مدير النظام</div>
+                    <div class="settings-list">
+                        <div class="settings-item" onclick="openModal('addModal')">
+                            <div class="settings-item-info">
+                                <span>➕</span>
+                                <div>
+                                    <h4>إضافة تطبيق</h4>
+                                    <p>إضافة تطبيق جديد للمتجر</p>
+                                </div>
+                            </div>
+                            <span class="chevron">›</span>
+                        </div>
+                        <div class="settings-item" onclick="changePassword()">
+                            <div class="settings-item-info">
+                                <span>🔐</span>
+                                <div>
+                                    <h4>تغيير كلمة المرور</h4>
+                                    <p>تحديث كلمة المرور السرية</p>
+                                </div>
+                            </div>
+                            <span class="chevron">›</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; text-align: center; opacity: 0.5; font-size: 12px;">
+                    التقنية v2.0 • هشام علي
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Prompt -->
+    <div class="login-prompt" id="loginPrompt">
+        <input type="password" id="adminPass" placeholder="كلمة المرور">
+        <button onclick="checkPassword()">دخول</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">تمت العملية بنجاح</span>
+    </div>
+
+    <style>
+        .toggle-switch {
+            width: 50px;
+            height: 28px;
+            background: var(--surface-light);
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+            transition: transform 0.3s;
+        }
+        .toggle-switch.active::after {
+            transform: translateX(-22px);
+        }
+    </style>
+
+    <script>
+        let isAdmin = false;
+        let adminPassword = localStorage.getItem("adminPassword") || "123321";
+        let currentCategory = 'all';
+        let apps = JSON.parse(localStorage.getItem("apps")) || [];
+
+        const translations = {
+            ar: {
+                title: "التقنية",
+                subtitle: "متجر التطبيقات",
+                search: "ابحث عن تطبيق...",
+                addApp: "إضافة تطبيق جديد",
+                settings: "الإعدادات",
+                categories: { all: "الكل", apps: "تطبيقات", games: "ألعاب", tools: "أدوات" },
+                download: "تحميل",
+                details: "تفاصيل",
+                empty: "لا توجد تطبيقات",
+                emptySub: "سجل دخولك كمدير لإضافة تطبيقات جديدة",
+                welcome: "مرحباً بك يا هشام!",
+                wrongPass: "كلمة المرور خاطئة",
+                appAdded: "تم إضافة التطبيق بنجاح",
+                appDeleted: "تم حذف التطبيق"
+            },
+            en: {
+                title: "Altiqania",
+                subtitle: "App Store",
+                search: "Search apps...",
+                addApp: "Add New App",
+                settings: "Settings",
+                categories: { all: "All", apps: "Apps", games: "Games", tools: "Tools" },
+                download: "Download",
+                details: "Details",
+                empty: "No apps yet",
+                emptySub: "Login as admin to add apps",
+                welcome: "Welcome Hisham!",
+                wrongPass: "Wrong password",
+                appAdded: "App added successfully",
+                appDeleted: "App deleted"
+            }
+        };
+
+        let currentLang = localStorage.getItem("lang") || "ar";
+
+        function init() {
+            updateLanguage();
+            loadApps();
+            
+            // Check if already logged in
+            if (localStorage.getItem("isAdmin") === "true") {
+                enableAdmin();
+            }
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            document.getElementById("appTitle").textContent = t.title;
+            document.querySelector(".brand-text span").textContent = t.subtitle;
+            document.getElementById("searchInput").placeholder = t.search;
+            
+            // Update categories
+            document.querySelectorAll(".category-chip").forEach((chip, idx) => {
+                const cats = ["all", "apps", "games", "tools"];
+                chip.textContent = t.categories[cats[idx]];
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === "ar" ? "en" : "ar";
+            localStorage.setItem("lang", currentLang);
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+            updateLanguage();
+            loadApps();
+            showToast(currentLang === "ar" ? "تم تغيير اللغة" : "Language changed", "success");
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        function setNav(el) {
+            document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+            el.classList.add("active");
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll(".category-chip").forEach(chip => chip.classList.remove("active"));
+            event.target.classList.add("active");
+            loadApps();
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById("adminPass").value;
+            if (pass === adminPassword) {
+                enableAdmin();
+                localStorage.setItem("isAdmin", "true");
+                showToast(translations[currentLang].welcome, "success");
+            } else {
+                showToast(translations[currentLang].wrongPass, "error");
+            }
+        }
+
+        function enableAdmin() {
+            isAdmin = true;
+            document.getElementById("adminBtn").style.display = "flex";
+            document.getElementById("adminSection").classList.add("active");
+            document.getElementById("loginPrompt").style.display = "none";
+            loadApps();
+        }
+
+        function addApp() {
+            const name = document.getElementById("appName").value.trim();
+            const category = document.getElementById("appCategory").value;
+            const image = document.getElementById("appImage").value.trim();
+            const link = document.getElementById("appLink").value.trim();
+            const desc = document.getElementById("appDesc").value.trim();
+
+            if (!name || !link) {
+                showToast("يرجى ملء الحقول المطلوبة", "error");
+                return;
+            }
+
+            const newApp = {
+                id: Date.now(),
+                name,
+                category,
+                image: image || "https://via.placeholder.com/150",
+                link,
+                desc,
+                rating: (Math.random() * 2 + 3).toFixed(1)
+            };
+
+            apps.unshift(newApp);
+            localStorage.setItem("apps", JSON.stringify(apps));
+
+            // Clear form
+            document.getElementById("appName").value = "";
+            document.getElementById("appImage").value = "";
+            document.getElementById("appLink").value = "";
+            document.getElementById("appDesc").value = "";
+
+            closeModal("addModal");
+            showToast(translations[currentLang].appAdded, "success");
+            loadApps();
+        }
+
+        function loadApps() {
+            const t = translations[currentLang];
+            const grid = document.getElementById("appsGrid");
+            const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+
+            let filtered = apps.filter(app => {
+                const matchCat = currentCategory === "all" || app.category === currentCategory;
+                const matchSearch = app.name.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById("appCount").textContent = `${filtered.length} ${currentLang === "ar" ? "تطبيق" : "app"}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <h3>${t.empty}</h3>
+                        <p>${t.emptySub}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map((app, idx) => `
+                <div class="app-card">
+                    <img src="${app.image}" class="app-image" alt="${app.name}" onerror="this.src='https://via.placeholder.com/150'">
+                    ${isAdmin ? `<button class="delete-badge" onclick="deleteApp(${idx}, event)">🗑️</button>` : ""}
+                    <div class="app-info">
+                        <div class="app-name">${escapeHtml(app.name)}</div>
+                        <div class="app-meta">
+                            <span>${t.categories[app.category] || app.category}</span>
+                            <div class="app-rating">
+                                <span>⭐</span>
+                                <span>${app.rating || "4.5"}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-actions">
+                        <button class="btn btn-primary" onclick="window.open('${app.link}', '_blank')">
+                            ${t.download}
+                        </button>
+                        <button class="btn btn-secondary" onclick="showAppDetails('${escapeHtml(app.name)}', '${escapeHtml(app.desc || "")}')">
+                            ${t.details}
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function deleteApp(idx, e) {
+            e.stopPropagation();
+            if (confirm("هل أنت متأكد من الحذف؟")) {
+                apps.splice(idx, 1);
+                localStorage.setItem("apps", JSON.stringify(apps));
+                showToast(translations[currentLang].appDeleted, "success");
+                loadApps();
+            }
+        }
+
+        function filterApps() {
+            loadApps();
+        }
+
+        function showAppDetails(name, desc) {
+            alert(`${name}\n\n${desc || "لا يوجد وصف"}`);
+        }
+
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = msg;
+            document.getElementById("toastIcon").textContent = type === "success" ? "✓" : "✕";
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function changePassword() {
+            const newPass = prompt(currentLang === "ar" ? "أدخل كلمة المرور الجديدة:" : "Enter new password:");
+            if (newPass && newPass.length >= 4) {
+                adminPassword = newPass;
+                localStorage.setItem("adminPassword", newPass);
+                showToast("تم تغيير كلمة المرور", "success");
+            }
+        }
+
+        function toggleTheme() {
+            showToast("الوضع الداكن مفعل", "success");
+        }
+
+        // Initialize
+        init();
+
+        // Close modals on outside click
+        document.querySelectorAll(".modal").forEach(modal => {
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+</html>
